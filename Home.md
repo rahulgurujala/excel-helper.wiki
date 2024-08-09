@@ -1,354 +1,497 @@
-# ExcelHelper Library Documentation
+# ExcelHelper Documentation
 
 ## Table of Contents
-1. [Introduction](#introduction)
+1. [Overview](#overview)
 2. [Installation](#installation)
-3. [Getting Started](#getting-started)
-4. [Core Functionality](#core-functionality)
+3. [Usage](#usage)
+4. [Class: ExcelHelper](#class-excelhelper)
+5. [Methods](#methods)
    - [Workbook Operations](#workbook-operations)
    - [Sheet Operations](#sheet-operations)
    - [Cell Operations](#cell-operations)
    - [Row and Column Operations](#row-and-column-operations)
    - [Range Operations](#range-operations)
-   - [Formula Operations](#formula-operations)
    - [Styling and Formatting](#styling-and-formatting)
-5. [Advanced Features](#advanced-features)
-6. [Use Cases](#use-cases)
-7. [API Reference](#api-reference)
+   - [Formula Operations](#formula-operations)
+   - [Chart Operations](#chart-operations)
+   - [Pivot Table Operations](#pivot-table-operations)
+   - [Data Validation](#data-validation)
+   - [Conditional Formatting](#conditional-formatting)
+   - [Macro Operations](#macro-operations)
+   - [DataFrame Operations](#dataframe-operations)
+   - [Template Operations](#template-operations)
+6. [Helper Methods](#helper-methods)
+7. [Code Snippets and Examples](#code-snippets-and-examples)
 
-## Introduction
+## Overview
 
-ExcelHelper is a Python library designed to simplify Excel manipulation using the openpyxl library. It provides an intuitive interface for common Excel operations, making it easier to work with spreadsheets programmatically.
+ExcelHelper is a Python library that simplifies Excel manipulation using the openpyxl library. It provides an intuitive interface for common Excel operations, including workbook handling, cell manipulation, formula operations, chart creation, pivot tables, and more.
 
 ## Installation
 
-To install ExcelHelper, use pip:
+To use ExcelHelper, you need to install the following dependencies:
 
 ```
-pip install excel-helper
+pip install openpyxl pandas jinja2
 ```
 
-## Getting Started
+If you plan to use macro operations on Windows, you'll also need:
+
+```
+pip install pywin32
+```
+
+## Usage
 
 To use ExcelHelper in your Python script, import it as follows:
 
 ```python
 from excel_helper import ExcelHelper
-```
 
-Create an instance of ExcelHelper by specifying the Excel file name:
-
-```python
+# Create an instance
 excel = ExcelHelper("example.xlsx")
-```
 
-## Core Functionality
-
-### Workbook Operations
-
-#### Create a new workbook
-```python
+# Use various methods
 excel.create_new_workbook()
-```
-
-#### Open an existing workbook
-```python
-excel.open_workbook()
-```
-
-#### Save the workbook
-```python
+excel.write_cell(1, 1, "Hello, Excel!")
 excel.save_workbook()
 ```
 
+## Class: ExcelHelper
+
+### `__init__(self, filename: str)`
+
+Initializes the ExcelHelper instance.
+
+- `filename`: The name of the Excel file to work with.
+
+## Methods
+
+### Workbook Operations
+
+#### `open_workbook(self)`
+
+Opens the Excel workbook.
+
+#### `save_workbook(self)`
+
+Saves the Excel workbook.
+
+#### `create_new_workbook(self)`
+
+Creates a new Excel workbook.
+
 ### Sheet Operations
 
-#### Select a sheet
-```python
-excel.select_sheet("Sheet1")
-```
+#### `select_sheet(self, sheet_name: str)`
 
-#### Create a new sheet
-```python
-excel.create_sheet("NewSheet")
-```
+Selects a sheet by name.
+
+- `sheet_name`: The name of the sheet to select.
+- Raises `ValueError` if the sheet is not found.
 
 ### Cell Operations
 
-#### Write to a cell
-```python
-excel.write_cell(row=1, col=1, value="Hello")
-```
+#### `write_cell(self, row: int, col: int, value: Any)`
 
-#### Read from a cell
-```python
-value = excel.read_cell(row=1, col=1)
-```
+Writes a value to a specific cell.
+
+- `row`: The row number.
+- `col`: The column number.
+- `value`: The value to write.
+
+#### `read_cell(self, row: int, col: int) -> Any`
+
+Reads the value from a specific cell.
+
+- `row`: The row number.
+- `col`: The column number.
+- Returns the cell value.
 
 ### Row and Column Operations
 
-#### Write a row
-```python
-excel.write_row(row=1, data=["Name", "Age", "City"])
-```
+#### `write_row(self, row: int, data: List[Any])`
 
-#### Read a row
-```python
-row_data = excel.read_row(row=1)
-```
+Writes a list of values to a row.
 
-#### Write a column
-```python
-excel.write_column(col=1, data=["John", "Jane", "Bob"])
-```
+- `row`: The row number.
+- `data`: List of values to write.
 
-#### Read a column
-```python
-col_data = excel.read_column(col=1)
-```
+#### `read_row(self, row: int) -> List[Any]`
+
+Reads all values from a row.
+
+- `row`: The row number.
+- Returns a list of values.
+
+#### `write_column(self, col: int, data: List[Any])`
+
+Writes a list of values to a column.
+
+- `col`: The column number.
+- `data`: List of values to write.
+
+#### `read_column(self, col: int) -> List[Any]`
+
+Reads all values from a column.
+
+- `col`: The column number.
+- Returns a list of values.
 
 ### Range Operations
 
-#### Write to a range
-```python
-data = [
-    ["Name", "Age", "City"],
-    ["John", 30, "New York"],
-    ["Jane", 25, "London"]
-]
-excel.write_range(start_row=1, start_col=1, data=data)
-```
+#### `write_range(self, start_row: int, start_col: int, data: List[List[Any]])`
 
-#### Read from a range
-```python
-range_data = excel.read_range(start_row=1, start_col=1, end_row=3, end_col=3)
-```
+Writes a 2D list of values to a range of cells.
 
-### Formula Operations
+- `start_row`: The starting row number.
+- `start_col`: The starting column number.
+- `data`: 2D list of values to write.
 
-#### Set a formula
-```python
-excel.set_formula(row=4, col=2, formula="=SUM(B1:B3)")
-```
+#### `read_range(self, start_row: int, start_col: int, end_row: int, end_col: int) -> List[List[Any]]`
 
-#### Get a formula
-```python
-formula = excel.get_formula(row=4, col=2)
-```
+Reads a range of cells and returns a 2D list of values.
 
-#### Copy a formula
-```python
-excel.copy_formula(from_row=4, from_col=2, to_row=5, to_col=2)
-```
-
-#### Apply SUM function
-```python
-excel.sum_range(start_row=1, start_col=1, end_row=3, end_col=1, result_row=4, result_col=1)
-```
-
-#### Apply AVERAGE function
-```python
-excel.average_range(start_row=1, start_col=1, end_row=3, end_col=1, result_row=4, result_col=1)
-```
-
-#### Apply COUNT function
-```python
-excel.count_range(start_row=1, start_col=1, end_row=3, end_col=1, result_row=4, result_col=1)
-```
-
-#### Apply IF function
-```python
-excel.if_formula(condition_row=1, condition_col=1, true_value="Yes", false_value="No", result_row=1, result_col=2)
-```
-
-#### Apply VLOOKUP function
-```python
-excel.vlookup(lookup_value_row=1, lookup_value_col=1, table_start_row=1, table_start_col=2, 
-              table_end_row=3, table_end_col=3, col_index=2, result_row=1, result_col=4)
-```
+- `start_row`: The starting row number.
+- `start_col`: The starting column number.
+- `end_row`: The ending row number.
+- `end_col`: The ending column number.
+- Returns a 2D list of values.
 
 ### Styling and Formatting
 
-#### Apply style to a cell
+#### `apply_style(self, row: int, col: int, style: Dict[str, Any])`
+
+Applies a style to a specific cell.
+
+- `row`: The row number.
+- `col`: The column number.
+- `style`: Dictionary of style attributes to apply.
+
+#### `auto_fit_columns(self)`
+
+Auto-fits all columns in the active sheet.
+
+### Formula Operations
+
+#### `set_formula(self, row: int, col: int, formula: str)`
+
+Sets a formula in a specific cell.
+
+- `row`: The row number.
+- `col`: The column number.
+- `formula`: The formula string.
+
+#### `get_formula(self, row: int, col: int) -> str`
+
+Gets the formula from a specific cell.
+
+- `row`: The row number.
+- `col`: The column number.
+- Returns the formula string.
+
+#### `copy_formula(self, from_row: int, from_col: int, to_row: int, to_col: int)`
+
+Copies a formula from one cell to another, adjusting cell references.
+
+- `from_row`: The source row number.
+- `from_col`: The source column number.
+- `to_row`: The target row number.
+- `to_col`: The target column number.
+
+#### `sum_range(self, start_row: int, start_col: int, end_row: int, end_col: int, result_row: int, result_col: int)`
+
+Sums a range of cells and puts the result in another cell.
+
+- `start_row`, `start_col`: The starting cell of the range.
+- `end_row`, `end_col`: The ending cell of the range.
+- `result_row`, `result_col`: The cell to put the result.
+
+#### `average_range(self, start_row: int, start_col: int, end_row: int, end_col: int, result_row: int, result_col: int)`
+
+Calculates the average of a range of cells and puts the result in another cell.
+
+- Parameters are the same as `sum_range`.
+
+#### `count_range(self, start_row: int, start_col: int, end_row: int, end_col: int, result_row: int, result_col: int)`
+
+Counts non-empty cells in a range and puts the result in another cell.
+
+- Parameters are the same as `sum_range`.
+
+#### `if_formula(self, condition_row: int, condition_col: int, true_value: Any, false_value: Any, result_row: int, result_col: int)`
+
+Sets an IF formula in a specific cell.
+
+- `condition_row`, `condition_col`: The cell containing the condition.
+- `true_value`: The value if the condition is true.
+- `false_value`: The value if the condition is false.
+- `result_row`, `result_col`: The cell to put the result.
+
+#### `vlookup(self, lookup_value_row: int, lookup_value_col: int, table_start_row: int, table_start_col: int, table_end_row: int, table_end_col: int, col_index: int, result_row: int, result_col: int)`
+
+Sets a VLOOKUP formula in a specific cell.
+
+- `lookup_value_row`, `lookup_value_col`: The cell containing the lookup value.
+- `table_start_row`, `table_start_col`: The starting cell of the lookup table.
+- `table_end_row`, `table_end_col`: The ending cell of the lookup table.
+- `col_index`: The column index in the table to return.
+- `result_row`, `result_col`: The cell to put the result.
+
+### Chart Operations
+
+#### `create_chart(self, chart_type: str, data_range: Union[List[int], Tuple[int, int, int, int]], title: str, x_axis: str, y_axis: str, location: str) -> None`
+
+Creates a chart in the Excel workbook.
+
+- `chart_type`: The type of chart (currently only "bar" is supported).
+- `data_range`: The range of cells containing the chart data.
+- `title`: The title of the chart.
+- `x_axis`: The label for the x-axis.
+- `y_axis`: The label for the y-axis.
+- `location`: The cell where the top-left corner of the chart should be placed.
+
+### Pivot Table Operations
+
+#### `create_pivot_table(self, source_data: List[List[Any]], pivot_location: str, rows: List[str], columns: List[str], values: List[str]) -> None`
+
+Creates a pivot table in the Excel workbook.
+
+- `source_data`: The data to be used for the pivot table.
+- `pivot_location`: The cell reference where the pivot table should be placed.
+- `rows`: The fields to be used as row labels.
+- `columns`: The fields to be used as column labels.
+- `values`: The fields to be used as values.
+
+### Data Validation
+
+#### `add_data_validation(self, cell_range: str, validation_type: str, validation_criteria: str, validation_value: Union[str, int, float]) -> None`
+
+Adds data validation to a range of cells.
+
+- `cell_range`: The range of cells to apply the data validation to.
+- `validation_type`: The type of data validation.
+- `validation_criteria`: The criteria for the validation.
+- `validation_value`: The value or formula to use for validation.
+
+### Conditional Formatting
+
+#### `apply_conditional_formatting(self, cell_range: str, rule_type: Literal["color_scale"], **kwargs: ColorScaleKwargs) -> None`
+
+Applies conditional formatting to a range of cells.
+
+- `cell_range`: The range of cells to apply the conditional formatting to.
+- `rule_type`: The type of conditional formatting rule (currently only "color_scale" is supported).
+- `**kwargs`: Additional keyword arguments for the specific rule type.
+
+### Macro Operations
+
+#### `create_macro(self, macro_name: str, macro_code: str) -> None`
+
+Creates a new macro in the Excel workbook.
+
+- `macro_name`: The name of the macro.
+- `macro_code`: The VBA code for the macro.
+
+#### `run_macro(self, macro_name: str) -> None`
+
+Runs a macro in the Excel workbook.
+
+- `macro_name`: The name of the macro to run.
+- Note: This method only works on Windows with Excel installed.
+
+### DataFrame Operations
+
+#### `to_dataframe(self, sheet_name: Union[str, None] = None, start_row: int = 1, start_col: int = 1)`
+
+Converts Excel data to a Pandas DataFrame.
+
+- `sheet_name`: The name of the sheet to convert (optional).
+- `start_row`: The starting row number (default is 1).
+- `start_col`: The starting column number (default is 1).
+- Returns a Pandas DataFrame.
+
+#### `from_dataframe(self, df: pd.DataFrame, sheet_name: Optional[str] = None, start_row: int = 1, start_col: int = 1) -> None`
+
+Writes a Pandas DataFrame to the Excel workbook.
+
+- `df`: The Pandas DataFrame to write.
+- `sheet_name`: The name of the sheet to write to (optional).
+- `start_row`: The starting row number (default is 1).
+- `start_col`: The starting column number (default is 1).
+
+### Template Operations
+
+#### `use_template(self, template_file: str, output_file: str, context: Dict[str, Any]) -> None`
+
+Uses an Excel template to generate a report with dynamic data.
+
+- `template_file`: The path to the Excel template file.
+- `output_file`: The path where the generated report will be saved.
+- `context`: A dictionary containing the data to be inserted into the template.
+
+## Helper Methods
+
+#### `_is_windows(self) -> bool`
+
+Checks if the current operating system is Windows.
+
+- Returns `True` if the system is Windows, `False` otherwise.
+
+## Code Snippets and Examples
+
+### Basic Operations
+
 ```python
-style = {
-    "font": {"bold": True, "color": "FF0000"},
-    "fill": {"fill_type": "solid", "fgColor": "FFFF00"},
-    "alignment": {"horizontal": "center"}
-}
-excel.apply_style(row=1, col=1, style=style)
+from excel_helper import ExcelHelper
+
+# Initialize ExcelHelper with a filename
+excel = ExcelHelper("workbook.xlsx")
+
+# Create a new workbook
+excel.create_new_workbook()
+
+# Write to a cell in the active sheet
+excel.write_cell(1, 1, "Hello, Excel!")  # Writes to cell A1
+
+# Read from a cell
+value = excel.read_cell(1, 1)  # Reads from cell A1
+print(f"Cell A1 contains: {value}")
+
+# Write a row of data
+excel.write_row(2, ["Name", "Age", "City"])  # Writes to row 2
+
+# Write a column of data
+excel.write_column(1, ["John", "Jane", "Bob"])  # Writes to column A
+
+# Save the workbook
+excel.save_workbook()
 ```
 
-#### Auto-fit columns
-```python
-excel.auto_fit_columns()
-```
+### Advanced Features
 
-## Advanced Features
-
-### Merging Cells
-```python
-excel.merge_cells(start_row=1, start_col=1, end_row=1, end_col=3)
-```
-
-### Inserting Images
-```python
-excel.insert_image(row=1, col=1, image_path="logo.png")
-```
-
-### Adding Comments
-```python
-excel.add_comment(row=1, col=1, text="This is a comment")
-```
-
-## Use Cases
-
-### 1. Creating a Sales Report
+#### Complex Pivot Table
 
 ```python
+from excel_helper import ExcelHelper
+import random
+
 excel = ExcelHelper("sales_report.xlsx")
 excel.create_new_workbook()
 
+# Generate sample sales data
+products = ["Laptop", "Phone", "Tablet", "Monitor"]
+regions = ["North", "South", "East", "West"]
+months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun"]
+
 # Write headers
-excel.write_row(1, ["Product", "Quantity", "Price", "Total"])
+excel.write_row(1, ["Date", "Product", "Region", "Sales", "Units"])
 
-# Write data
-products = [("Apples", 100, 0.5), ("Bananas", 150, 0.3), ("Cherries", 75, 0.8)]
-for idx, (product, quantity, price) in enumerate(products, start=2):
-    excel.write_row(idx, [product, quantity, price])
-    excel.set_formula(idx, 4, f"=B{idx}*C{idx}")
+# Generate and write random sales data
+row = 2
+for month in months:
+    for _ in range(50):  # 50 entries per month
+        product = random.choice(products)
+        region = random.choice(regions)
+        sales = random.randint(500, 5000)
+        units = random.randint(1, 10)
+        excel.write_row(row, [month, product, region, sales, units])
+        row += 1
 
-# Calculate total
-excel.sum_range(2, 4, len(products)+1, 4, len(products)+2, 4)
+# Create a complex pivot table
+excel.create_pivot_table(
+    source_data=excel.read_range(1, 1, row-1, 5),
+    pivot_location="H2",
+    rows=["Product", "Region"],  # Nested rows
+    columns=["Date"],  # Dates as columns
+    values=["Sales", "Units"]  # Multiple value fields
+)
 
-# Apply styling
+# Add summary formulas
+excel.sum_range(2, 4, row-1, 4, row, 4)  # Total Sales
+excel.average_range(2, 4, row-1, 4, row+1, 4)  # Average Sales
+
+excel.save_workbook()
+print("Complex sales report with pivot table created.")
+```
+
+### Combined Operations: Sales Dashboard
+
+This example demonstrates how to combine multiple ExcelHelper operations to create a sales dashboard.
+
+```python
+from excel_helper import ExcelHelper
+import random
+
+excel = ExcelHelper("sales_dashboard.xlsx")
+excel.create_new_workbook()
+
+# 1. Generate and write sample data
+headers = ["Date", "Product", "Sales", "Units"]
+excel.write_row(1, headers)
+
+products = ["Laptop", "Phone", "Tablet", "Monitor"]
+for row in range(2, 102):  # 100 rows of data
+    date = f"2023-{random.randint(1,12):02d}-{random.randint(1,28):02d}"
+    product = random.choice(products)
+    sales = random.randint(500, 5000)
+    units = random.randint(1, 10)
+    excel.write_row(row, [date, product, sales, units])
+
+# 2. Create a summary table
+excel.write_range(1, 6, [["Product", "Total Sales", "Total Units"]])
+for i, product in enumerate(products, start=2):
+    excel.write_cell(i, 6, product)
+    excel.set_formula(i, 7, f'=SUMIF(B:B,F{i},C:C)')
+    excel.set_formula(i, 8, f'=SUMIF(B:B,F{i},D:D)')
+
+# 3. Apply styling
 header_style = {
     "font": {"bold": True, "color": "FFFFFF"},
     "fill": {"fill_type": "solid", "fgColor": "4472C4"}
 }
-excel.apply_style_range(1, 1, 1, 4, header_style)
+for col in range(1, 9):
+    excel.apply_style(1, col, header_style)
+    excel.apply_style(1, col+5, header_style)
 
+# 4. Add conditional formatting
+excel.apply_conditional_formatting("C2:C101", "color_scale", 
+                                   start_color="FFFFFF", end_color="FF0000")
+
+# 5. Create a chart
+excel.create_chart("bar", [6, 1, 8, 5], "Product Sales and Units", 
+                   "Products", "Amount", "K1")
+
+# 6. Add data validation for the product column
+excel.add_data_validation("B2:B101", "list", "Product", ",".join(products))
+
+# 7. Create a pivot table
+excel.create_pivot_table(
+    source_data=excel.read_range(1, 1, 101, 4),
+    pivot_location="A104",
+    rows=["Product"],
+    columns=["Date"],
+    values=["Sales"]
+)
+
+# 8. Auto-fit columns for better readability
 excel.auto_fit_columns()
+
 excel.save_workbook()
+print("Sales dashboard created successfully!")
 ```
 
-### 2. Analyzing Student Grades
+This combined example demonstrates:
 
-```python
-excel = ExcelHelper("student_grades.xlsx")
-excel.create_new_workbook()
+1. Data generation and writing
+2. Creating a summary table with formulas
+3. Applying styles to headers
+4. Using conditional formatting
+5. Creating a chart
+6. Adding data validation
+7. Creating a pivot table
+8. Auto-fitting columns
 
-# Write headers
-excel.write_row(1, ["Student", "Math", "Science", "English", "Average"])
+This script creates a comprehensive sales dashboard in a single Excel file, showcasing many of ExcelHelper's capabilities in a practical, real-world scenario.
 
-# Write data
-students = [
-    ("Alice", 85, 92, 78),
-    ("Bob", 91, 86, 88),
-    ("Charlie", 76, 83, 89)
-]
-
-for idx, (student, math, science, english) in enumerate(students, start=2):
-    excel.write_row(idx, [student, math, science, english])
-    excel.average_range(idx, 2, idx, 4, idx, 5)
-
-# Calculate subject averages
-for col in range(2, 5):
-    excel.average_range(2, col, len(students)+1, col, len(students)+2, col)
-
-excel.auto_fit_columns()
-excel.save_workbook()
-```
-
-## API Reference
-
-### ```ExcelHelper(filename: str)```
-Constructor for the ExcelHelper class.
-
-#### Parameters:
-- `filename` (str): The name of the Excel file to work with.
-
-### Methods
-
-#### ```create_new_workbook()```
-Creates a new Excel workbook.
-
-#### ```open_workbook()```
-Opens an existing Excel workbook.
-
-#### ```save_workbook()```
-Saves the current workbook.
-
-#### ```select_sheet(sheet_name: str)```
-Selects a sheet in the workbook.
-
-#### ```create_sheet(sheet_name: str)```
-Creates a new sheet in the workbook.
-
-#### ```write_cell(row: int, col: int, value: Any)```
-Writes a value to a specific cell.
-
-#### ```read_cell(row: int, col: int) -> Any```
-Reads the value from a specific cell.
-
-#### ```write_row(row: int, data: List[Any])```
-Writes a list of values to a row.
-
-#### ```read_row(row: int) -> List[Any]```
-Reads all values from a row.
-
-#### ```write_column(col: int, data: List[Any])```
-Writes a list of values to a column.
-
-#### ```read_column(col: int) -> List[Any]```
-Reads all values from a column.
-
-#### ```write_range(start_row: int, start_col: int, data: List[List[Any]])```
-Writes a 2D list of values to a range of cells.
-
-#### ```read_range(start_row: int, start_col: int, end_row: int, end_col: int) -> List[List[Any]]```
-Reads a range of cells and returns a 2D list of values.
-
-#### ```set_formula(row: int, col: int, formula: str)```
-Sets a formula in a specific cell.
-
-#### ```get_formula(row: int, col: int) -> str```
-Gets the formula from a specific cell.
-
-#### ```copy_formula(from_row: int, from_col: int, to_row: int, to_col: int)```
-Copies a formula from one cell to another, adjusting cell references.
-
-#### ```sum_range(start_row: int, start_col: int, end_row: int, end_col: int, result_row: int, result_col: int)```
-Sums a range of cells and puts the result in another cell.
-
-#### ```average_range(start_row: int, start_col: int, end_row: int, end_col: int, result_row: int, result_col: int)```
-Calculates the average of a range of cells and puts the result in another cell.
-
-#### ```count_range(start_row: int, start_col: int, end_row: int, end_col: int, result_row: int, result_col: int)```
-Counts non-empty cells in a range and puts the result in another cell.
-
-#### ```if_formula(condition_row: int, condition_col: int, true_value: Any, false_value: Any, result_row: int, result_col: int)```
-Sets an IF formula in a specific cell.
-
-#### ```vlookup(lookup_value_row: int, lookup_value_col: int, table_start_row: int, table_start_col: int, table_end_row: int, table_end_col: int, col_index: int, result_row: int, result_col: int)```
-Sets a VLOOKUP formula in a specific cell.
-
-#### ```apply_style(row: int, col: int, style: Dict[str, Any])```
-Applies a style to a specific cell.
-
-#### ```apply_style_range(start_row: int, start_col: int, end_row: int, end_col: int, style: Dict[str, Any])```
-Applies a style to a range of cells.
-
-#### ```auto_fit_columns()```
-Auto-fits all columns in the active sheet.
-
-#### ```merge_cells(start_row: int, start_col: int, end_row: int, end_col: ```int)
-Merges a range of cells.
-
-#### ```insert_image(row: int, col: int, image_path: str)```
-Inserts an image into the worksheet.
-
-#### ```add_comment(row: int, col: int, text: str)```
-Adds a comment to a cell.
-
-This documentation provides a comprehensive guide to using the ExcelHelper library. It covers all the main functionalities, provides examples, and includes an API reference for quick lookup of method signatures and parameters.
+This documentation provides a comprehensive overview of the ExcelHelper class and its methods. Each method is described with its parameters, return values, and any notable behaviors or exceptions. Users can refer to this documentation to understand how to use the various features of the ExcelHelper library in their projects.
